@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectura 3 capas · EFT CCY0010</title>
+<style>
+  :root { --azul:#1f3b63; --gris:#5b6b7c; --fondo:#f4f7fb; --linea:#d8e2ef; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         color:#1c2530; background:var(--fondo); line-height:1.6; }
+  header { background:linear-gradient(135deg,#1f3b63,#2f6f9f); color:#fff;
+           padding:64px 24px; text-align:center; }
+  header h1 { margin:0 0 8px; font-size:2.1rem; letter-spacing:.5px; }
+  header p { margin:0; opacity:.9; }
+  main { max-width:960px; margin:0 auto; padding:32px 24px 64px; }
+  section { background:#fff; border:1px solid var(--linea); border-radius:12px;
+            padding:24px 28px; margin-bottom:24px; }
+  h2 { color:var(--azul); margin-top:0; font-size:1.25rem; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:.95rem; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--linea); }
+  th { background:#eef4fb; color:var(--azul); }
+  code { background:#eef4fb; padding:2px 6px; border-radius:4px; font-size:.9em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+  .card { border:1px solid var(--linea); border-radius:10px; padding:16px; background:#fbfdff; }
+  .card h3 { margin:0 0 6px; font-size:1rem; color:var(--azul); }
+  .card p { margin:0; font-size:.9rem; color:var(--gris); }
+  footer { text-align:center; color:var(--gris); font-size:.85rem; padding:24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Arquitectura cloud de 3 capas</h1>
+  <p>Evaluación Final Transversal · Soluciones Cloud (CCY0010) · Martín Higuera</p>
+</header>
+
+<main>
+  <section>
+    <h2>El proyecto</h2>
+    <p>Sitio web desplegado en AWS sobre una arquitectura de tres capas: un Application Load
+    Balancer reparte el tráfico entre instancias EC2 administradas por un Auto Scaling Group,
+    la capa de datos es una base Amazon RDS for MySQL en modo Multi-AZ dentro de subredes
+    privadas, y el contenido estático se publica desde Amazon S3.</p>
+    <div class="grid" style="margin-top:18px">
+      <div class="card"><h3>Red</h3><p>VPC 10.10.0.0/16 en dos zonas de disponibilidad, con subredes públicas para la web y privadas para los datos.</p></div>
+      <div class="card"><h3>Cómputo</h3><p>ALB internet-facing + ASG de dos instancias t3.micro con Amazon Linux 2023 y Apache httpd.</p></div>
+      <div class="card"><h3>Datos</h3><p>RDS MySQL Multi-AZ, db.t3.micro, 20 GiB gp3, sin acceso público.</p></div>
+      <div class="card"><h3>Estáticos</h3><p>Bucket S3 configurado como sitio web, con lectura pública solo de objetos.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Servicios y propósito</h2>
+    <table>
+      <tr><th>Servicio</th><th>Rol en la arquitectura</th></tr>
+      <tr><td>Amazon VPC</td><td>Aislamiento de red, segmentación por capas y control de rutas.</td></tr>
+      <tr><td>Application Load Balancer</td><td>Punto de entrada único, reparto de tráfico y health checks.</td></tr>
+      <tr><td>Auto Scaling Group</td><td>Mantiene dos instancias y reemplaza las que fallan.</td></tr>
+      <tr><td>Amazon RDS Multi-AZ</td><td>Base relacional con standby y failover automático.</td></tr>
+      <tr><td>Amazon S3</td><td>Almacenamiento de objetos para el contenido estático.</td></tr>
+      <tr><td>Security Groups</td><td>Mínimo privilegio encadenado: Internet → ALB → web → base.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Disponibilidad</h2>
+    <p>La arquitectura tolera la caída de una zona de disponibilidad: el ALB envía el tráfico a
+    la zona sana, el ASG reemplaza las instancias que no pasan el health check y RDS promueve
+    la standby con un RTO de uno a dos minutos. Los respaldos automáticos y los snapshots
+    manuales cubren la recuperación ante errores lógicos.</p>
+  </section>
+
+  <section>
+    <h2>Repositorio</h2>
+    <p>El código de infraestructura, el diagrama y la documentación del despliegue están en el
+    repositorio del proyecto: <code>infra/deploy.sh</code>, <code>web/index.html</code> y
+    <code>docs/montaje.md</code>.</p>
+  </section>
+</main>
+
+<footer>Evaluación Final Transversal · CCY0010 Soluciones Cloud · DuocUC</footer>
+</body>
+</html>

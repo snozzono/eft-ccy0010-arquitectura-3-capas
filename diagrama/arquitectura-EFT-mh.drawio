@@ -1,0 +1,139 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="eft-ccy0010-mh" name="Arquitectura 3 capas">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="830" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== contenedores ===== -->
+        <mxCell id="g_cloud" value="AWS Cloud" style="rounded=0;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#232F3E;dashed=0;fontColor=#232F3E;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="10" width="900" height="790" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g_region" value="AWS Region: us-east-1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#147EBA;dashed=1;fontColor=#147EBA;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="165" y="45" width="870" height="740" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g_vpc" value="VPC-mh · 10.10.0.0/16" style="rounded=0;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#8C4FFF;dashed=1;fontColor=#5A2CA0;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="190" y="155" width="820" height="615" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g_aza" value="Zona de disponibilidad us-east-1a" style="rounded=0;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#B0B7BF;dashed=1;fontColor=#5B6B7C;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="205" y="290" width="380" height="455" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g_puba" value="Subred pública A · 10.10.1.0/24" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#EAF3FC;strokeColor=#147EBA;dashed=0;fontColor=#147EBA;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="215" y="325" width="360" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g_priva" value="Subred privada A · 10.10.3.0/24" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F7EC;strokeColor=#4C8B2B;dashed=0;fontColor=#3D6F22;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="215" y="470" width="360" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g_azb" value="Zona de disponibilidad us-east-1b" style="rounded=0;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#B0B7BF;dashed=1;fontColor=#5B6B7C;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="605" y="290" width="380" height="455" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g_pubb" value="Subred pública B · 10.10.2.0/24" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#EAF3FC;strokeColor=#147EBA;dashed=0;fontColor=#147EBA;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="615" y="325" width="360" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g_privb" value="Subred privada B · 10.10.4.0/24" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F7EC;strokeColor=#4C8B2B;dashed=0;fontColor=#3D6F22;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="615" y="470" width="360" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- ===== iconos ===== -->
+        <mxCell id="v_user" value="Usuario" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#232F3E;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.user;" vertex="1" parent="1">
+          <mxGeometry x="35" y="95" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v_igw" value="IGW-mh" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.internet_gateway;" vertex="1" parent="1">
+          <mxGeometry x="215" y="70" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v_alb" value="alb-web-mh" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.application_load_balancer;" vertex="1" parent="1">
+          <mxGeometry x="470" y="185" width="65" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v_asg" value="asg-web-mh · 2 / 2 / 2" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.auto_scaling2;" vertex="1" parent="1">
+          <mxGeometry x="645" y="185" width="65" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v_ec2a" value="web-mh (t3.micro)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1">
+          <mxGeometry x="345" y="350" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v_ec2b" value="web-mh (t3.micro)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1">
+          <mxGeometry x="745" y="350" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v_rdsa" value="db-transversal-mh (primaria)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;" vertex="1" parent="1">
+          <mxGeometry x="345" y="495" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v_rdsb" value="standby Multi-AZ" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;" vertex="1" parent="1">
+          <mxGeometry x="745" y="495" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v_s3" value="s3-web-transversal-mh" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="1">
+          <mxGeometry x="1105" y="470" width="65" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v_cf" value="CloudFront + OAC&lt;br&gt;(propuesta, no implementada)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;" vertex="1" parent="1">
+          <mxGeometry x="1105" y="200" width="65" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- ===== conexiones ===== -->
+        <mxCell id="e_user_igw" value="HTTP 80" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2F6F9F;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="v_user" target="v_igw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_igw_alb" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2F6F9F;strokeWidth=2;endArrow=block;fontSize=10;" edge="1" parent="1" source="v_igw" target="v_alb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_alb_ec2a" value="HTTP 80" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2F6F9F;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="v_alb" target="v_ec2a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_alb_ec2b" value="HTTP 80" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2F6F9F;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="v_alb" target="v_ec2b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_ec2_rdsp" value="3306" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#C925D1;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="v_ec2a" target="v_rdsa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_ec2b_rdsp" value="3306" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#C925D1;strokeWidth=2;endArrow=block;fontSize=10;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="v_ec2b" target="v_rdsa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_sync" value="réplica sincrónica" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#C925D1;strokeWidth=2;startArrow=block;endArrow=block;fontSize=10;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="v_rdsa" target="v_rdsb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_user_s3" value="contenido estático" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7AA116;strokeWidth=2;endArrow=block;fontSize=10;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="v_user" target="v_s3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="65" y="850" />
+              <mxPoint x="1137" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_cf_s3" value="OAC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8C4FFF;strokeWidth=2;endArrow=block;fontSize=10;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="v_cf" target="v_s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_cf_alb" value="caché en el borde" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8C4FFF;strokeWidth=2;endArrow=block;fontSize=10;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="v_cf" target="v_alb">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1137" y="120" />
+              <mxPoint x="502" y="120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
